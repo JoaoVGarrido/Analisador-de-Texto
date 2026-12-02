@@ -1,5 +1,7 @@
 from texto_utils import (
-    validar_texto
+    validar_texto,
+    limpar_texto,
+    separar_palavras
 )
 
 def exibir_menu():
