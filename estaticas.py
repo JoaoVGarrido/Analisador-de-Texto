@@ -38,7 +38,17 @@ def buscar_palindromos(lista_palavras):
     palindromos.sort()
     return palindromos
 
-def exibir_estatisticas_gerais(texto_original, lista_palavras, ranking, palindromos):
+def calcular_tamanho_medio(lista_palavras):
+    if not lista_palavras:
+        return 0.0
+
+    soma_caracteres = 0
+    for palavra in lista_palavras:
+        soma_caracteres += len(palavra)
+
+    return soma_caracteres / len(lista_palavras)
+
+def exibir_estatisticas_gerais(texto_original, lista_palavras, ranking, media, palindromos):
     print("\n" + "=" * 60)
     print("RELATÓRIO ESTATÍSTICO DO TEXTO")
     print("=" * 60)
@@ -51,7 +61,8 @@ def exibir_estatisticas_gerais(texto_original, lista_palavras, ranking, palindro
     print(f"Prévia do texto       : \"{previa}\"")
     print(f"Total de caracteres   : {len(texto_original)}")
     print(f"Palavras relevantes   : {len(lista_palavras)}")
-    
+    print(f"Tamanho médio         : {media:.2f} caracteres/palavra")
+
     if palindromos:
         print(f"Palíndromos ({len(palindromos)})       : {', '.join(palindromos)}")
     else:
