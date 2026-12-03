@@ -4,6 +4,16 @@ from texto_utils import (
     separar_palavras
 )
 
+from estaticas import (
+    calcular_frequencia,
+    buscar_palindromos,
+    exibir_estatisticas_gerais,
+)
+from matriz import (
+    gerar_matriz_frases,
+    exibir_matriz_frases,
+)
+
 def exibir_menu():
     print("\n" + "=" * 40)
     print("Analisador de Texto - Menu Principal")
@@ -16,7 +26,8 @@ def exibir_menu():
     print("0 - Sair")
 
 def executar_sistema():
-    texto = ""
+    texto = "Olá mundo, estou aqui."
+    stopwords = ["o", "a", "e", "que", "de", "para"]  
     while True:
         exibir_menu()
         opcao = input("\nEscolha uma opção: ").strip()
@@ -29,9 +40,14 @@ def executar_sistema():
         elif opcao == "2":
             continue
         elif opcao == "3":
-            continue
+            matriz = gerar_matriz_frases(texto)
+            exibir_matriz_frases(matriz)
         elif opcao == "4":
-            continue
+            texto_limpo = limpar_texto(texto)
+            lista_palavras = separar_palavras(texto_limpo, stopwords)
+            ranking = calcular_frequencia(lista_palavras)
+            palindromos = buscar_palindromos(lista_palavras)
+            exibir_estatisticas_gerais(texto, lista_palavras, ranking, palindromos)
         elif opcao == "5":
             continue 
         elif opcao == "0":
