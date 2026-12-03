@@ -38,7 +38,7 @@ def buscar_palindromos(lista_palavras):
     palindromos.sort()
     return palindromos
 
-def exibir_estatisticas_gerais(texto_original, lista_palavras, ranking, media, palindromos):
+def exibir_estatisticas_gerais(texto_original, lista_palavras, ranking, palindromos):
     print("\n" + "=" * 60)
     print("RELATÓRIO ESTATÍSTICO DO TEXTO")
     print("=" * 60)
