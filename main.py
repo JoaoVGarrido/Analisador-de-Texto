@@ -21,10 +21,9 @@ def exibir_menu():
     print("Analisador de Texto - Menu Principal")
     print("=" * 40)
     print("\n1 - Inserir Texto")
-    print("2 - Alterar Texto")
-    print("3 - Exibir Matriz de Palavras")
-    print("4 - Exibir Estatísticas")
-    print("5 - Buscar Palavra")
+    print("2 - Exibir Matriz de Palavras")
+    print("3 - Exibir Estatísticas")
+    print("4 - Buscar Substring")
     print("0 - Sair")
 
 def executar_sistema():
@@ -40,18 +39,16 @@ def executar_sistema():
             else:
                 print("\nTexto inválido. O Texto não pode estar vazio ou conter apenas símbolos.")
         elif opcao == "2":
-            continue
-        elif opcao == "3":
             matriz = gerar_matriz_frases(texto)
             exibir_matriz_frases(matriz)
-        elif opcao == "4":
+        elif opcao == "3":
             texto_limpo = limpar_texto(texto)
             lista_palavras = separar_palavras(texto_limpo, stopwords)
             ranking = calcular_frequencia(lista_palavras)
             media = calcular_tamanho_medio(lista_palavras)
             palindromos = buscar_palindromos(lista_palavras)
             exibir_estatisticas_gerais(texto, lista_palavras, ranking, media, palindromos)
-        elif opcao == "5":
+        elif opcao == "4":
             trecho = input("\nDigite a substring que deseja buscar: ")
             if not trecho.strip():
                 print("[Erro] A substring de busca não pode estar vazia.")
