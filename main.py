@@ -7,6 +7,7 @@ from texto_utils import (
 from estaticas import (
     calcular_frequencia,
     buscar_palindromos,
+    calcular_tamanho_medio,
     exibir_estatisticas_gerais,
 )
 from matriz import (
@@ -46,8 +47,10 @@ def executar_sistema():
             texto_limpo = limpar_texto(texto)
             lista_palavras = separar_palavras(texto_limpo, stopwords)
             ranking = calcular_frequencia(lista_palavras)
+            media = calcular_tamanho_medio(lista_palavras)
             palindromos = buscar_palindromos(lista_palavras)
-            exibir_estatisticas_gerais(texto, lista_palavras, ranking, palindromos)
+            exibir_estatisticas_gerais(texto, lista_palavras, ranking, media, palindromos)
+
         elif opcao == "5":
             continue 
         elif opcao == "0":
