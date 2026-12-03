@@ -48,6 +48,24 @@ def calcular_tamanho_medio(lista_palavras):
 
     return soma_caracteres / len(lista_palavras)
 
+def buscar_substring(texto_original, trecho):
+    posicoes = []
+    texto_base = texto_original.lower()
+    alvo = trecho.lower().strip()
+
+    if not alvo:
+        return posicoes
+
+    inicio = 0
+    while inicio <= len(texto_base) - len(alvo):
+        indice = texto_base.find(alvo, inicio)
+        if indice == -1:
+            break
+        posicoes.append(indice)
+        inicio = indice + 1
+
+    return posicoes
+
 def exibir_estatisticas_gerais(texto_original, lista_palavras, ranking, media, palindromos):
     print("\n" + "=" * 60)
     print("RELATÓRIO ESTATÍSTICO DO TEXTO")
