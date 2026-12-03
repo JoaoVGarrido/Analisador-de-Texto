@@ -28,7 +28,7 @@ def exibir_menu():
 
 def executar_sistema():
     texto = "Olá mundo, estou aqui."
-    stopwords = ["o", "a", "e", "que", "de", "para"]  
+    stopwords = ["o", "a", "os", "as", "de", "do", "da", "e", "em", "no", "na", "que"]  
     while True:
         exibir_menu()
         opcao = input("\nEscolha uma opção: ").strip()
