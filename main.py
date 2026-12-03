@@ -8,11 +8,12 @@ from estaticas import (
     calcular_frequencia,
     buscar_palindromos,
     calcular_tamanho_medio,
-    exibir_estatisticas_gerais,
+    buscar_substring,
+    exibir_estatisticas_gerais
 )
 from matriz import (
     gerar_matriz_frases,
-    exibir_matriz_frases,
+    exibir_matriz_frases
 )
 
 def exibir_menu():
@@ -50,9 +51,20 @@ def executar_sistema():
             media = calcular_tamanho_medio(lista_palavras)
             palindromos = buscar_palindromos(lista_palavras)
             exibir_estatisticas_gerais(texto, lista_palavras, ranking, media, palindromos)
-
         elif opcao == "5":
-            continue 
+            trecho = input("\nDigite a substring que deseja buscar: ")
+            if not trecho.strip():
+                print("[Erro] A substring de busca não pode estar vazia.")
+            else:
+                indices = buscar_substring(texto, trecho)
+                if indices:
+                    posicoes_str = ", ".join(str(idx) for idx in indices)
+                    print(
+                        f"[OK] A substring '{trecho}' aparece {len(indices)} vez(es) "
+                        f"nas posições: [{posicoes_str}]."
+                    )
+                else:
+                    print(f"[Aviso] A substring '{trecho}' não foi encontrada no texto.")
         elif opcao == "0":
             print("\nSaindo do sistema...")
             break
